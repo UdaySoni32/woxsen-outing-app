@@ -1,0 +1,95 @@
+from pydantic import BaseModel
+from typing import Optional, List
+from datetime import datetime
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+
+class TokenData(BaseModel):
+    email: Optional[str] = None
+
+
+class UserBase(BaseModel):
+    email: str
+    student_id: str
+
+
+class UserCreate(UserBase):
+    password: str
+
+
+class StudentProfileBase(BaseModel):
+    name: str
+    program: str
+    batch: str
+    section: str
+    mobile: str
+
+class StudentProfileCreate(StudentProfileBase):
+    pass
+
+class StudentProfile(StudentProfileBase):
+    id: int
+    user_id: int
+
+    class Config:
+        from_attributes = True
+
+class ParentProfileBase(BaseModel):
+    father_name: str
+    father_email: Optional[str] = None
+    father_phone: str
+    mother_name: str
+    mother_email: Optional[str] = None
+    mother_phone: str
+    
+    signature_png_path: Optional[str] = None
+    signature_hash: Optional[str] = None
+    consent_timestamp: Optional[datetime] = None
+    consent_text: Optional[str] = None
+
+class ParentProfileCreate(ParentProfileBase):
+    pass
+
+class ParentProfile(ParentProfileBase):
+    id: int
+    user_id: int
+
+    class Config:
+        from_attributes = True
+
+class SignatureCreate(BaseModel):
+    signature_base64: str
+    consent_text: str
+
+class OutingRequestBase(BaseModel):
+    purpose: str
+    out_datetime: datetime
+    return_datetime: datetime
+
+class OutingRequestCreate(OutingRequestBase):
+    pass
+
+class OutingRequest(OutingRequestBase):
+    id: int
+    user_id: int
+    status: str
+    request_timestamp: datetime
+    student_profile: Optional[StudentProfile] = None # Will be populated by backend
+    parent_profile: Optional[ParentProfile] = None   # Will be populated by backend
+
+    class Config:
+        from_attributes = True
+
+
+class User(UserBase):
+    id: int
+    is_active: bool
+    student_profile: Optional[StudentProfile] = None
+    parent_profile: Optional[ParentProfile] = None
+    outing_requests: List[OutingRequest] = [] # Added for relationship
+
+    class Config:
+        from_attributes = True
