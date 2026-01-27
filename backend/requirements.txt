@@ -7,4 +7,7 @@ bcrypt==3.2.0
 python-multipart
 weasyprint
 jinja2
+razorpay
+pydantic[email]
+
 
