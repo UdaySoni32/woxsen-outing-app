@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from typing import Optional, List
 from datetime import datetime
 
@@ -8,11 +8,21 @@ class Token(BaseModel):
 
 
 class TokenData(BaseModel):
-    email: Optional[str] = None
+    email: Optional[EmailStr] = None
+
+
+class EmailSchema(BaseModel):
+    email: EmailStr
+
+class OtpVerifySchema(EmailSchema):
+    otp: str
+
+class PasswordResetSchema(OtpVerifySchema):
+    new_password: str
 
 
 class UserBase(BaseModel):
-    email: str
+    email: EmailStr
     student_id: str
 
 
@@ -21,6 +31,7 @@ class UserCreate(UserBase):
 
 
 class StudentProfileBase(BaseModel):
+    # ... (content remains the same)
     name: str
     program: str
     batch: str
@@ -33,18 +44,17 @@ class StudentProfileCreate(StudentProfileBase):
 class StudentProfile(StudentProfileBase):
     id: int
     user_id: int
-
     class Config:
         from_attributes = True
 
 class ParentProfileBase(BaseModel):
+    # ... (content remains the same)
     father_name: str
-    father_email: Optional[str] = None
+    father_email: Optional[EmailStr] = None
     father_phone: str
     mother_name: str
-    mother_email: Optional[str] = None
+    mother_email: Optional[EmailStr] = None
     mother_phone: str
-    
     signature_png_path: Optional[str] = None
     signature_hash: Optional[str] = None
     consent_timestamp: Optional[datetime] = None
@@ -56,7 +66,6 @@ class ParentProfileCreate(ParentProfileBase):
 class ParentProfile(ParentProfileBase):
     id: int
     user_id: int
-
     class Config:
         from_attributes = True
 
@@ -65,6 +74,7 @@ class SignatureCreate(BaseModel):
     consent_text: str
 
 class OutingRequestBase(BaseModel):
+    # ... (content remains the same)
     purpose: str
     out_datetime: datetime
     return_datetime: datetime
@@ -77,9 +87,11 @@ class OutingRequest(OutingRequestBase):
     user_id: int
     status: str
     request_timestamp: datetime
-    student_profile: Optional[StudentProfile] = None # Will be populated by backend
-    parent_profile: Optional[ParentProfile] = None   # Will be populated by backend
-
+    unique_pdf_id: Optional[str] = None
+    pdf_path: Optional[str] = None
+    pdf_generation_timestamp: Optional[datetime] = None
+    student_profile: Optional[StudentProfile] = None
+    parent_profile: Optional[ParentProfile] = None
     class Config:
         from_attributes = True
 
@@ -87,9 +99,10 @@ class OutingRequest(OutingRequestBase):
 class User(UserBase):
     id: int
     is_active: bool
+    email_verified: bool # New field
     student_profile: Optional[StudentProfile] = None
     parent_profile: Optional[ParentProfile] = None
-    outing_requests: List[OutingRequest] = [] # Added for relationship
+    outing_requests: List[OutingRequest] = []
 
     class Config:
         from_attributes = True

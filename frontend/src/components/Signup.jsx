@@ -1,7 +1,9 @@
 // src/components/Signup.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Input from './ui/Input';
+import Button from './ui/Button';
 
-const Signup = ({ handleSignup }) => {
+const Signup = ({ handleSignup, goToLogin }) => {
   const [email, setEmail] = useState('');
   const [studentId, setStudentId] = useState('');
   const [password, setPassword] = useState('');
@@ -16,41 +18,40 @@ const Signup = ({ handleSignup }) => {
   };
 
   return (
-    <div>
-      <h2>Sign Up</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Email:</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            name="email"
-          />
-        </div>
-        <div>
-          <label>Student ID:</label>
-          <input
-            type="text"
-            value={studentId}
-            onChange={(e) => setStudentId(e.target.value)}
-            name="studentId"
-          />
-        </div>
-        <div>
-          <label>Password:</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            name="password"
-          />
-        </div>
-        <button type="submit">Sign Up</button>
-      </form>
-    </div>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <Input
+        label="Email Address"
+        id="email"
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <Input
+        label="Student ID"
+        id="studentId"
+        value={studentId}
+        onChange={(e) => setStudentId(e.target.value)}
+        required
+      />
+      <Input
+        label="Password"
+        id="password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+      <Button type="submit" variant="primary" className="w-full">
+        Create Account
+      </Button>
+      <div className="text-center mt-4">
+        <button type="button" onClick={goToLogin} className="text-sm text-primary hover:underline">
+          Already have an account? Log In
+        </button>
+      </div>
+    </form>
   );
 };
 
 export default Signup;
-

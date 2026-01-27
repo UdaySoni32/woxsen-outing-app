@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Outing Request - {{ request.unique_pdf_id }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1, h2 { text-align: center; }
+        h1 { margin-bottom: 0; }
+        h2 { margin-top: 0; font-size: 1.2em; font-weight: normal; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .section-title { font-size: 1.1em; font-weight: bold; margin-top: 30px; margin-bottom: 10px; }
+        .undertaking { margin-top: 30px; font-size: 0.9em; }
+        .signature-section { margin-top: 40px; }
+        .signature-box { border: 1px dashed #ccc; height: 100px; width: 300px; margin-top: 10px; }
+        .footer { font-size: 0.8em; color: #777; margin-top: 40px; text-align: center; }
+        img { max-width: 250px; max-height: 80px; }
+    </style>
+</head>
+<body>
+    <h1>Woxsen University</h1>
+    <h2>Outing Request Form</h2>
+
+    <div class="section-title">Student Details</div>
+    <table>
+        <tr>
+            <th>Name</th>
+            <td>{{ student.name }}</td>
+            <th>Student ID</th>
+            <td>{{ student.student_id }}</td>
+        </tr>
+        <tr>
+            <th>Program & Batch</th>
+            <td>{{ student.program }} - {{ student.batch }}</td>
+            <th>Section</th>
+            <td>{{ student.section }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ student.email }}</td>
+            <th>Mobile</th>
+            <td>{{ student.mobile }}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Outing Details</div>
+    <table>
+        <tr>
+            <th>Purpose</th>
+            <td colspan="3">{{ request.purpose }}</td>
+        </tr>
+        <tr>
+            <th>Out Date & Time</th>
+            <td>{{ request.out_datetime.strftime('%d-%b-%Y %I:%M %p') }}</td>
+            <th>Return Date & Time</th>
+            <td>{{ request.return_datetime.strftime('%d-%b-%Y %I:%M %p') }}</td>
+        </tr>
+         <tr>
+            <th>Status</th>
+            <td>{{ request.status }}</td>
+            <th>Requested On</th>
+            <td>{{ request.request_timestamp.strftime('%d-%b-%Y %I:%M %p') }}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Parent/Guardian Details</div>
+    <table>
+        <tr>
+            <th>Father's Name</th>
+            <td>{{ parent.father_name }}</td>
+            <th>Father's Phone</th>
+            <td>{{ parent.father_phone }}</td>
+        </tr>
+        <tr>
+            <th>Mother's Name</th>
+            <td>{{ parent.mother_name }}</td>
+            <th>Mother's Phone</th>
+            <td>{{ parent.mother_phone }}</td>
+        </tr>
+    </table>
+
+    <div class="undertaking">
+        <strong>Undertaking:</strong>
+        <p>I, {{ student.name }}, am fully aware of the outing details mentioned above. I take full responsibility for my actions and well-being during this period. I will adhere to all university regulations and local laws.</p>
+    </div>
+
+    <div class="signature-section">
+        <strong>Parental Consent & Signature:</strong>
+        <p><em>{{ parent.consent_text }}</em></p>
+        <p>Signed on: {{ parent.consent_timestamp.strftime('%d-%b-%Y %I:%M %p') }}</p>
+        <img src="file://{{ parent.signature_png_path }}" alt="Parent Signature">
+    </div>
+
+    <div class="footer">
+        <p>
+            PDF ID: {{ request.unique_pdf_id }} | Generated on: {{ request.pdf_generation_timestamp.strftime('%d-%b-%Y %I:%M %p') }}
+        </p>
+        <p>This is a system-generated document and is for official use only.</p>
+    </div>
+</body>
+</html>

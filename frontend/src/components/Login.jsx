@@ -1,9 +1,11 @@
 // src/components/Login.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Input from './ui/Input';
+import Button from './ui/Button';
 
-const Login = ({ handleLogin }) => {
-  const [email, setEmail] = useState('test@test.com'); // Default for easy testing
-  const [password, setPassword] = useState('password123'); // Default for easy testing
+const Login = ({ handleLogin, goToForgotPassword, goToSignup }) => {
+  const [email, setEmail] = useState('student@example.com'); // Default for easy testing
+  const [password, setPassword] = useState('securepass'); // Default for easy testing
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -15,32 +17,38 @@ const Login = ({ handleLogin }) => {
   };
 
   return (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Email:</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            name="email"
-          />
-        </div>
-        <div>
-          <label>Password:</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            name="password"
-          />
-        </div>
-        <button type="submit">Login</button>
-      </form>
-    </div>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <Input
+        label="Email Address"
+        id="email"
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <Input
+        label="Password"
+        id="password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+      <div className="text-right text-sm">
+        <button type="button" onClick={goToForgotPassword} className="text-primary hover:underline">
+          Forgot Password?
+        </button>
+      </div>
+      <Button type="submit" variant="primary" className="w-full">
+        Login
+      </Button>
+      <div className="text-center mt-4">
+        <button type="button" onClick={goToSignup} className="text-sm text-primary hover:underline">
+          Don't have an account? Sign Up
+        </button>
+      </div>
+    </form>
   );
 };
 
 export default Login;
-

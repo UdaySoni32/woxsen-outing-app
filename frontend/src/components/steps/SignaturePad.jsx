@@ -1,4 +1,4 @@
-// src/components/SignaturePad.jsx
+// src/components/steps/SignaturePad.jsx
 import React, { useRef } from 'react';
 import SignaturePad from 'react-signature-pad-wrapper';
 import './SignaturePad.css';
@@ -21,7 +21,6 @@ const SignaturePadComponent = ({ handleSave }) => {
 
   return (
     <div>
-      <p>Please sign below:</p>
       <div className="sigContainer">
         <SignaturePad
           ref={sigPadRef}
@@ -29,14 +28,12 @@ const SignaturePadComponent = ({ handleSave }) => {
           canvasProps={{ className: 'sigPad' }}
         />
       </div>
-      <div>
-        <button onClick={clearPad}>Clear</button>
-        <button onClick={saveSignature}>Save Signature</button>
+      <div className="mt-2 flex space-x-2">
+        <button type="button" onClick={clearPad} className="text-sm text-gray-600 hover:underline">Clear</button>
+        <button type="button" onClick={saveSignature} className="text-sm text-blue-600 hover:underline font-semibold">Save Signature</button>
       </div>
     </div>
   );
 };
 
 export default SignaturePadComponent;
-
-
