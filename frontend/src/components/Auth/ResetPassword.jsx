@@ -24,7 +24,7 @@ const ResetPassword = ({ tempEmail, goToLogin }) => {
     }
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/password/reset', {
+      const response = await fetch(`${import.meta.env.VITE_APP_API_URL}/password/reset`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

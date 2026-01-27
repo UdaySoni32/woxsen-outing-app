@@ -25,7 +25,7 @@ const AuthSection = ({ setToken }) => {
   const handleInitiateSignup = async (email, studentId, password) => {
     try {
       const payload = { email, student_id: studentId, password };
-      const response = await fetch('http://127.0.0.1:8000/users/initiate-signup', {
+      const response = await fetch(`${import.meta.env.VITE_APP_API_URL}/users/initiate-signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -50,7 +50,7 @@ const AuthSection = ({ setToken }) => {
     params.append('password', password);
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/token', {
+      const response = await fetch(`${import.meta.env.VITE_APP_API_URL}/token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params,

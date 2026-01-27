@@ -24,6 +24,7 @@ dmypy.json
 *.db
 *.sqlite3
 sql_app.db
+config.py
 
 # Node
 node_modules/

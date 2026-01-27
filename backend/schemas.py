@@ -6,10 +6,8 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
-
 class TokenData(BaseModel):
     email: Optional[EmailStr] = None
-
 
 class EmailSchema(BaseModel):
     email: EmailStr
@@ -20,15 +18,12 @@ class OtpVerifySchema(EmailSchema):
 class PasswordResetSchema(OtpVerifySchema):
     new_password: str
 
-
 class UserBase(BaseModel):
     email: EmailStr
     student_id: str
 
-
 class UserCreate(UserBase):
     password: str
-
 
 class StudentProfileBase(BaseModel):
     # ... (content remains the same)
@@ -87,9 +82,13 @@ class OutingRequest(OutingRequestBase):
     user_id: int
     status: str
     request_timestamp: datetime
+    
     unique_pdf_id: Optional[str] = None
     pdf_path: Optional[str] = None
     pdf_generation_timestamp: Optional[datetime] = None
+    
+    razorpay_order_id: Optional[str] = None # New field
+
     student_profile: Optional[StudentProfile] = None
     parent_profile: Optional[ParentProfile] = None
     class Config:
@@ -99,7 +98,7 @@ class OutingRequest(OutingRequestBase):
 class User(UserBase):
     id: int
     is_active: bool
-    email_verified: bool # New field
+    email_verified: bool
     student_profile: Optional[StudentProfile] = None
     parent_profile: Optional[ParentProfile] = None
     outing_requests: List[OutingRequest] = []

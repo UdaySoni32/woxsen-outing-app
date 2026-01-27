@@ -9,14 +9,13 @@ def get_otp_expiry_time():
 
 class User(Base):
     __tablename__ = "users"
-
+    # ... (content remains the same)
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, unique=True, index=True)
     student_id = Column(String, unique=True, index=True)
     hashed_password = Column(String)
     is_active = Column(Boolean, default=True)
-    email_verified = Column(Boolean, default=False) # New field
-
+    email_verified = Column(Boolean, default=False)
     student_profile = relationship("StudentProfile", back_populates="owner", uselist=False)
     parent_profile = relationship("ParentProfile", back_populates="owner", uselist=False)
     outing_requests = relationship("OutingRequest", back_populates="owner")
@@ -55,23 +54,31 @@ class ParentProfile(Base):
 
 class OutingRequest(Base):
     __tablename__ = "outing_requests"
-    # ... (content remains the same)
+    
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     purpose = Column(String, index=True)
     out_datetime = Column(DateTime)
     return_datetime = Column(DateTime)
-    status = Column(String, default="pending")
+    status = Column(String, default="pending") # pending -> generated -> paid -> complete
     request_timestamp = Column(DateTime, server_default=func.now())
+    
+    # PDF Generation Details
     unique_pdf_id = Column(String, unique=True, nullable=True, index=True)
     pdf_path = Column(String, nullable=True)
     pdf_generation_timestamp = Column(DateTime, nullable=True)
+
+    # Payment Details
+    razorpay_order_id = Column(String, nullable=True)
+    razorpay_payment_id = Column(String, nullable=True)
+    razorpay_signature = Column(String, nullable=True)
+
     owner = relationship("User", back_populates="outing_requests")
 
 
 class OTP(Base):
     __tablename__ = "otps"
-
+    # ... (content remains the same)
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, index=True)
     otp_code = Column(String)
